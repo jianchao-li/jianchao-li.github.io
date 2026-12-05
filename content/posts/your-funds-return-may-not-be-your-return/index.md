@@ -3,7 +3,7 @@ title: "Your Fund's Return May Not Be Your Return: Time-Weighted vs Dollar-Weigh
 aliases: ["/posts/what-investors-do-to-themselves/"]
 summary: "A fund's advertised return is not necessarily what its investors earn. This post explains the difference between time-weighted and dollar-weighted returns, and why investors who buy after a rise and sell after a fall can earn less than the funds they own."
 description: "Time-weighted vs dollar-weighted returns explained with a simple two-year fund and three investors, why trying to time the market is so hard, and Morningstar's Mind the Gap data on the gap between fund and investor returns."
-tags: ["investing", "finance"]
+topics: ["investing"]
 date: 2026-11-23T00:59:00+01:00
 draft: false
 showTableOfContents: true

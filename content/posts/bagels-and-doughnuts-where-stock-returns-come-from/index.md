@@ -2,7 +2,7 @@
 title: "Bagels and Doughnuts: Where Stock Returns Actually Come From"
 summary: "When a stock fund returns 10% a year, where does that money actually come from? This post breaks a stock's return into its three sources (dividends, earnings growth, and the change in what investors are willing to pay) and shows why the third one can swing a single decade a lot but fades over a lifetime."
 description: "John Bogle's bagel-and-doughnut model of stock returns: dividend yield plus earnings growth, plus or minus the change in the P/E ratio, worked through step by step with a simple example."
-tags: ["investing", "finance"]
+topics: ["investing"]
 date: 2026-11-21T22:57:00+01:00
 draft: false
 showTableOfContents: true

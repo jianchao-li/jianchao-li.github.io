@@ -1,8 +1,8 @@
 ---
-title: "About Jianchao Li"
+title: "About"
 aliases: ["/authors/", "/authors/admin/", "/publication/", "/publication/icip-15/", "/publication_types/", "/talk/"]
 lastmod: 2026-11-08
-description: "Jianchao Li is a Research Engineer at Mistral AI in Zurich, previously at Meta, ViSenze, ByteDance, and Indeed. Career, education, and interests."
+description: "Jianchao Li is a Research Engineer at Mistral AI in Zurich, previously at Meta, ViSenze, ByteDance, and Indeed. Career and education."
 layout: "simple"
 showDate: false
 showAuthor: false
@@ -95,15 +95,4 @@ I'm Jianchao Li, a Research Engineer at Mistral AI in Zurich. Before that, I wor
       <span class="timeline-location">University of Science and Technology Beijing</span>
     </div>
   </div>
-</div>
-
-## Interests
-
-<div class="interest-chips">
-  <a href="/tags/deep-learning/" class="interest-chip">Deep Learning</a>
-  <a href="/tags/computer-vision/" class="interest-chip">Computer Vision</a>
-  <a href="/tags/software-engineering/" class="interest-chip">Software Engineering</a>
-  <a href="/tags/investing/" class="interest-chip">Investing</a>
-  <a href="/tags/ai/" class="interest-chip">AI</a>
-  <a href="/tags/vibe-coding/" class="interest-chip">Vibe Coding</a>
 </div>

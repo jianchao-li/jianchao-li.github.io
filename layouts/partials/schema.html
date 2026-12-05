@@ -6,7 +6,7 @@
     The Person's facts come from [en.params.author] in config/_default/languages.toml.
   - Home: WebSite + Person.
   - /about/: ProfilePage whose mainEntity is the Person.
-  - Posts: BlogPosting with image, author/publisher -> #person, readable keywords.
+  - Posts: BlogPosting with image, author/publisher -> #person, and the topic as articleSection.
   - Projects: CreativeWork attributed to #person.
   - Sections and taxonomy pages: CollectionPage (no fake dates or word counts).
   - Non-home pages: BreadcrumbList matching the visible breadcrumbs.
@@ -61,8 +61,6 @@
     {{- $graph = $graph | append $profile -}}
 
   {{- else if and .IsPage (eq .Section "posts") -}}
-    {{- $keywords := slice -}}
-    {{- range .GetTerms "tags" }}{{ $keywords = $keywords | append .LinkTitle }}{{ end -}}
     {{- $post := dict
       "@type" "BlogPosting"
       "@id" (printf "%s#article" .Permalink)
@@ -81,7 +79,7 @@
     {{- if .Lastmod.After .PublishDate }}{{ $modified = .Lastmod }}{{ end -}}
     {{- $post = merge $post (dict "dateModified" ($modified.Format $iso)) -}}
     {{- with $image }}{{ $post = merge $post (dict "image" (slice .)) }}{{ end -}}
-    {{- with $keywords }}{{ $post = merge $post (dict "keywords" (delimit . ", ")) }}{{ end -}}
+    {{- with .GetTerms "topics" }}{{ $post = merge $post (dict "articleSection" (index . 0).LinkTitle) }}{{ end -}}
     {{- $graph = $graph | append $post -}}
 
   {{- else if .IsPage -}}
@@ -97,7 +95,10 @@
   {{- /* Breadcrumbs */ -}}
   {{- if ne .Kind "404" -}}
     {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $home) -}}
-    {{- range .Ancestors.Reverse -}}
+    {{- /* Posts with a topic use the topic hub as the middle crumb, matching breadcrumbs.html. */ -}}
+    {{- $crumbs := .Ancestors.Reverse -}}
+    {{- if eq .Kind "page" -}}{{- with .GetTerms "topics" -}}{{- $crumbs = first 1 . -}}{{- end -}}{{- end -}}
+    {{- range $crumbs -}}
       {{- if not .IsHome -}}
         {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" .LinkTitle "item" .Permalink) -}}
       {{- end -}}

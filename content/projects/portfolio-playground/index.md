@@ -1,9 +1,9 @@
 ---
 title: "Portfolio Playground"
+aliases: ["/tags/next.js/", "/tags/fastapi/", "/tags/yfinance/"]
 lastmod: 2026-11-08
 summary: "A web app for building custom investment portfolios, visualizing historical performance, and comparing risk/return metrics."
 description: "Portfolio Playground: a free web app to build weighted portfolios from Yahoo Finance data and backtest returns, volatility, Sharpe ratio, and drawdown."
-tags: ["investing", "next.js", "fastapi", "yfinance"]
 weight: 1
 showDate: false
 showReadingTime: false

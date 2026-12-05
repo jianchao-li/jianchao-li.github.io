@@ -9,15 +9,19 @@ enableRobotsTXT = true
   pagerSize = 10
 
 [taxonomies]
-  tag = "tags"
+  # One topic per post. Topic hubs live at /investing/, /ai/, /software-engineering/.
+  topic = "topics"
+
+[permalinks.term]
+  topics = "/:slug/"
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
-  # Per-tag feeds were near-duplicates that only added crawl noise.
   # Section feeds stay so existing /posts/index.xml subscribers keep working.
   section = ["HTML", "RSS"]
+  # /topics/ (the list of hubs) needs no feed; each topic hub gets one.
   taxonomy = ["HTML"]
-  term = ["HTML"]
+  term = ["HTML", "RSS"]
 
 [services]
   [services.googleAnalytics]

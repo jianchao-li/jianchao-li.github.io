@@ -3,7 +3,7 @@
   - theme-color has a value (light/dark)
   - meta description prefers .Description over .Summary, matching og:description
   - meta keywords removed (ignored by search engines; emitted raw slugs)
-  - noindex,follow + no canonical on taxonomy/term/404 pages
+  - noindex,follow on the /topics/ list and 404; no canonical on 404
   - JSON search index not advertised as an alternate
   - rel="me" links derived from the social entries in menus.toml
   When updating Blowfish, re-diff this file against the theme's copy.
@@ -31,7 +31,7 @@
   {{ with .Description | default .Params.Summary | default .Site.Params.description }}
     <meta name="description" content="{{ . | plainify }}">
   {{ end }}
-  {{ $noindex := in (slice "taxonomy" "term" "404") .Kind }}
+  {{ $noindex := in (slice "taxonomy" "404") .Kind }}
   {{ with .Site.Params.robots }}
     <meta name="robots" content="{{ . }}">
   {{ end }}

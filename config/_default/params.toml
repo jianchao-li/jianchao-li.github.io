@@ -1,4 +1,4 @@
-colorScheme = "ocean"
+colorScheme = "tufte"
 defaultAppearance = "light"
 autoSwitchAppearance = true
 
@@ -15,13 +15,8 @@ showScrollToTop = true
   layout = "fixed"
 
 [homepage]
-  layout = "profile"
-  showRecent = true
-  showRecentItems = 6
-  cardView = true
-  cardViewScreenWidth = false
-  showMoreLink = true
-  showMoreLinkDest = "/posts/"
+  # Topic-led homepage: layouts/partials/home/custom.html
+  layout = "custom"
 
 [article]
   showBreadcrumbs = true
@@ -29,15 +24,14 @@ showScrollToTop = true
   showDateUpdated = true
   showAuthor = true
   showReadingTime = true
-  showTaxonomies = true
   showWordCount = false
   showComments = true
   showRelatedContent = true
+  # Date-ordered prev/next mixes topics; the "Read next" box (partials/related.html) replaces it.
+  showPagination = false
   relatedContentLimit = 3
   sharingLinks = ["linkedin", "twitter", "facebook"]
 
 [list]
-  showTableOfContents = false
+  # Summaries on post and project entries; the list pages themselves are layouts/posts and layouts/projects.
   showSummary = true
-  groupByYear = true
-  cardView = false
