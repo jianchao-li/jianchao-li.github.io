@@ -55,7 +55,7 @@
 {{- $pageID := printf "%s#webpage" .Permalink -}}
 
 {{- if not .IsHome -}}
-  {{- if eq .RelPermalink $aboutURL | or (eq .Permalink $aboutURL) -}}
+  {{- if eq .Permalink $aboutURL -}}
     {{- $profile := dict "@type" "ProfilePage" "@id" $pageID "url" .Permalink "name" .Title "description" $description "isPartOf" (dict "@id" $websiteID) "mainEntity" $personRef "inLanguage" site.LanguageCode -}}
     {{- with .Lastmod }}{{ if not .IsZero }}{{ $profile = merge $profile (dict "dateModified" (.Format $iso)) }}{{ end }}{{ end -}}
     {{- $graph = $graph | append $profile -}}
@@ -85,7 +85,6 @@
   {{- else if .IsPage -}}
     {{- $work := dict "@type" "CreativeWork" "@id" (printf "%s#work" .Permalink) "name" .Title "headline" .Title "description" $description "url" .Permalink "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "isPartOf" (dict "@id" $websiteID) "author" $personRef "inLanguage" site.LanguageCode -}}
     {{- with $image }}{{ $work = merge $work (dict "image" .) }}{{ end -}}
-    {{- with .Params.externalUrl }}{{ $work = merge $work (dict "sameAs" .) }}{{ end -}}
     {{- $graph = $graph | append $work -}}
 
   {{- else if ne .Kind "404" -}}

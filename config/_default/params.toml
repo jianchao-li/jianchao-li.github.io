@@ -8,9 +8,6 @@ defaultSocialImage = "img/social.jpg"
 enableSearch = true
 enableCodeCopy = true
 
-# Blowfish enhancements
-showScrollToTop = true
-
 [header]
   layout = "fixed"
 
