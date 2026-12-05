@@ -5,9 +5,6 @@ theme = "blowfish"
 enableEmoji = true
 enableRobotsTXT = true
 
-[pagination]
-  pagerSize = 10
-
 [taxonomies]
   # One topic per post. Topic hubs live at /investing/, /ai/, /software-engineering/.
   topic = "topics"
