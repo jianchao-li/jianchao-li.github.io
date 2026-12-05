@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Stealth Startup">
+  <!-- Original mark for an unnamed startup: a faceted arrowhead on a black disc. -->
+  <circle cx="50" cy="50" r="50" fill="#111"/>
+  <!-- Arrowhead from apex (50,22) to wing tips (24,72) and (76,72), notched at (50,59);
+       each half is split into two facets, lit from the left. -->
+  <polygon points="50,22 24,72 35,66.5" fill="#dcdcdc"/>
+  <polygon points="50,22 35,66.5 50,59" fill="#b3b3b3"/>
+  <polygon points="50,22 50,59 65,66.5" fill="#8a8a8a"/>
+  <polygon points="50,22 65,66.5 76,72" fill="#6b6b6b"/>
+</svg>
