@@ -1,7 +1,7 @@
 ---
 title: "Understanding Backpropagation"
 summary: "I will explain how to understand and implement backpropagation, the mechanism used to train AI models, with computational graphs and intuitions."
-tags: ["deep-learning", "ai"]
+topics: ["ai"]
 description: "How backpropagation computes gradients via computational graphs and the chain rule, with a NumPy linear layer and numerical gradient checking."
 date: 2026-06-13T15:31:22+02:00
 lastmod: 2026-11-08

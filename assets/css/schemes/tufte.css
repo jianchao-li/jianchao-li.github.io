@@ -1,0 +1,38 @@
+/* Tufte scheme: warm off-white paper (#fffff8, as in Tufte CSS and ai-2027.com),
+   near-black text, dark green accent (#2a623d). Values are RGB triplets. */
+:root {
+  --color-neutral: 255, 255, 248;
+  /* Warm gray. 800 is the dark-mode background, 700 the light-mode body text. */
+  --color-neutral-50: 249, 249, 241;
+  --color-neutral-100: 241, 241, 232;
+  --color-neutral-200: 226, 226, 217;
+  --color-neutral-300: 210, 210, 201;
+  --color-neutral-400: 166, 166, 158;
+  --color-neutral-500: 112, 112, 106;
+  --color-neutral-600: 84, 84, 79;
+  --color-neutral-700: 44, 44, 41;
+  --color-neutral-800: 24, 24, 22;
+  --color-neutral-900: 17, 17, 16;
+  /* Green. 600 is the accent (#2a623d). */
+  --color-primary-50: 240, 247, 242;
+  --color-primary-100: 220, 237, 225;
+  --color-primary-200: 186, 219, 196;
+  --color-primary-300: 140, 194, 157;
+  --color-primary-400: 104, 172, 126;
+  --color-primary-500: 62, 130, 84;
+  --color-primary-600: 42, 98, 61;
+  --color-primary-700: 34, 80, 50;
+  --color-primary-800: 28, 64, 41;
+  --color-primary-900: 22, 50, 32;
+  /* Muted red, for the rare secondary accent. */
+  --color-secondary-50: 253, 243, 241;
+  --color-secondary-100: 250, 226, 222;
+  --color-secondary-200: 243, 196, 188;
+  --color-secondary-300: 232, 152, 139;
+  --color-secondary-400: 214, 104, 88;
+  --color-secondary-500: 186, 66, 50;
+  --color-secondary-600: 155, 45, 32;
+  --color-secondary-700: 128, 32, 22;
+  --color-secondary-800: 104, 26, 18;
+  --color-secondary-900: 84, 22, 15;
+}

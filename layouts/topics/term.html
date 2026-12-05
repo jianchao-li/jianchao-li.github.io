@@ -1,0 +1,37 @@
+{{ define "main" }}
+  {{ $hub := . }}
+  <article class="topic-hub">
+    <header>
+      <h1 class="topic-title">{{ .Title }}</h1>
+    </header>
+
+    {{ with .Content }}
+      <section class="topic-intro prose dark:prose-invert">{{ . }}</section>
+    {{ end }}
+
+    {{- /* Optional `tools` in the hub's front matter: project pages listed above the posts. */}}
+    {{ with .Params.tools }}
+      {{ $tools := slice }}
+      {{ range . }}{{ with site.GetPage . }}{{ $tools = $tools | append . }}{{ end }}{{ end }}
+      {{ with $tools }}
+        <section class="topic-section">
+          <h2>Tools</h2>
+          <div class="space-y-10 w-full">
+            {{ range . }}{{ partial "article-link/simple.html" . }}{{ end }}
+          </div>
+        </section>
+      {{ end }}
+    {{ end }}
+
+    <section class="topic-section">
+      <h2>All {{ .Title }} posts</h2>
+      <div class="space-y-10 w-full">
+        {{ range .Pages.ByDate.Reverse }}{{ partial "article-link/simple.html" . }}{{ end }}
+      </div>
+    </section>
+
+    {{ with .OutputFormats.Get "rss" }}
+      <p class="topic-feed"><a href="{{ .RelPermalink }}">RSS feed for {{ $hub.Title }} posts</a></p>
+    {{ end }}
+  </article>
+{{ end }}

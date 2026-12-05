@@ -1,0 +1,4 @@
+{{- /* Returns the topic hub pages (investing, ai, software-engineering) ordered by weight. */ -}}
+{{- $hubs := slice -}}
+{{- with site.GetPage "/topics" -}}{{- $hubs = .Pages.ByWeight -}}{{- end -}}
+{{- return $hubs -}}

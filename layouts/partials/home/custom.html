@@ -1,0 +1,47 @@
+{{- /*
+  Topic-led homepage (homepage.layout = "custom").
+  Order: short intro, then one section per topic hub, stacked (title, one-line intro, newest 3
+  posts as featured-image cards), then projects. Hub order follows `weight`.
+*/ -}}
+{{ $hubs := partial "topic/hubs.html" . }}
+<div class="home">
+  <header class="home-intro">
+    {{ with site.Params.Author.image }}
+      {{ with resources.Get . }}
+        {{ $img := .Fill "160x160 q90" }}
+        <img class="home-avatar" src="{{ $img.RelPermalink }}" width="80" height="80" alt="{{ site.Params.Author.name }}">
+      {{ end }}
+    {{ end }}
+    <div>
+      <h1 class="home-name">{{ site.Params.Author.name | default site.Title }}</h1>
+      <div class="home-lede">{{ .Content }}</div>
+    </div>
+  </header>
+
+  {{ range $hubs }}
+    <section class="home-topic">
+      <h2 class="home-topic-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Params.homeIntro }}<p class="home-topic-intro">{{ . }}</p>{{ end }}
+      <div class="home-cards w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+        {{ range first 3 .Pages.ByDate.Reverse }}
+          {{ partial "article-link/card.html" . }}
+        {{ end }}
+      </div>
+      <p class="home-more"><a href="{{ .RelPermalink }}">All {{ len .Pages }} {{ .Title }} posts &rarr;</a></p>
+    </section>
+  {{ end }}
+
+  {{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
+  {{ with $projects }}
+    <section class="home-topic">
+      <h2 class="home-topic-title"><a href="{{ "/projects/" | relLangURL }}">Projects</a></h2>
+      <div class="home-cards w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+        {{ range . }}
+          {{ partial "article-link/card.html" . }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  <p class="home-archive"><a href="{{ "/posts/" | relLangURL }}">All posts by date &rarr;</a></p>
+</div>

@@ -1,7 +1,17 @@
 [[main]]
-  name = "Posts"
-  pageRef = "posts"
+  name = "Investing"
+  pageRef = "/topics/investing"
   weight = 10
+
+[[main]]
+  name = "AI"
+  pageRef = "/topics/ai"
+  weight = 11
+
+[[main]]
+  name = "Software Engineering"
+  pageRef = "/topics/software-engineering"
+  weight = 12
 
 [[main]]
   name = "Projects"

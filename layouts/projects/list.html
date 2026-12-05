@@ -1,0 +1,16 @@
+{{- /* The Projects page, laid out like the topic hubs (layouts/topics/term.html). */ -}}
+{{ define "main" }}
+  <article class="topic-hub">
+    <header>
+      <h1 class="topic-title">{{ .Title }}</h1>
+    </header>
+
+    {{ with .Content }}
+      <section class="topic-intro prose dark:prose-invert">{{ . }}</section>
+    {{ end }}
+
+    <div class="topic-list space-y-10 w-full">
+      {{ range .Pages.ByWeight }}{{ partial "article-link/simple.html" . }}{{ end }}
+    </div>
+  </article>
+{{ end }}

@@ -1,10 +1,9 @@
 ---
 title: "Browser ML Demos"
-aliases: ["/post/a-dive-into-visual-question-answering/", "/posts/a-dive-into-visual-question-answering/", "/post/playing-with-image-captioning/", "/posts/playing-with-image-captioning/", "/post/connecting-computer-vision-and-natural-language/", "/posts/connecting-computer-vision-and-natural-language/"]
+aliases: ["/post/a-dive-into-visual-question-answering/", "/posts/a-dive-into-visual-question-answering/", "/post/playing-with-image-captioning/", "/posts/playing-with-image-captioning/", "/post/connecting-computer-vision-and-natural-language/", "/posts/connecting-computer-vision-and-natural-language/", "/tags/transformers.js/"]
 lastmod: 2026-11-08
 summary: "Interactive machine learning demos that run entirely in your browser using Transformers.js. No server required — all inference happens locally on your device."
 description: "Two Transformers.js demos, visual question answering with Moondream2 and image captioning with ViT-GPT2, that run model inference locally in the browser."
-tags: ["transformers.js", "machine-learning", "computer-vision"]
 weight: 2
 showDate: false
 showReadingTime: false

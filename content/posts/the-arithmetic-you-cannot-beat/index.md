@@ -2,7 +2,7 @@
 title: "The Arithmetic You Can't Beat: Why Investors as a Group Must Lag the Market"
 summary: "Before costs, beating the market is a zero-sum game. After costs, it is a loser's game. This post works through the simple arithmetic behind that claim, why it doesn't depend on markets being efficient, and what real fund data show."
 description: "Sharpe's arithmetic of active management and Bogle's cost matters hypothesis, worked through with a three-investor example, compounded costs over 50 years, and how rarely active funds beat the market over the long run."
-tags: ["investing", "finance"]
+topics: ["investing"]
 date: 2026-11-21T23:41:00+01:00
 draft: false
 showTableOfContents: true

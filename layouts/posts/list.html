@@ -1,0 +1,25 @@
+{{- /* All posts, newest first, laid out like the topic hubs (layouts/topics/term.html): one section per year. */ -}}
+{{ define "main" }}
+  <article class="topic-hub">
+    <header>
+      <h1 class="topic-title">{{ .Title }}</h1>
+    </header>
+
+    {{ with .Content }}
+      <section class="topic-intro prose dark:prose-invert">{{ . }}</section>
+    {{ end }}
+
+    {{ range .Pages.GroupByDate "2006" }}
+      <section class="topic-section">
+        <h2>{{ .Key }}</h2>
+        <div class="space-y-10 w-full">
+          {{ range .Pages }}{{ partial "article-link/simple.html" . }}{{ end }}
+        </div>
+      </section>
+    {{ end }}
+
+    {{ with .OutputFormats.Get "rss" }}
+      <p class="topic-feed"><a href="{{ .RelPermalink }}">RSS feed for all posts</a></p>
+    {{ end }}
+  </article>
+{{ end }}

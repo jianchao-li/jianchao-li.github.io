@@ -1,0 +1,35 @@
+{{- /*
+  Overrides Blowfish's related.html with a topic-aware "Read next" box:
+  the newest other posts in the same topic, as featured-image cards,
+  then one line pointing to the other topics ("I also write about ...").
+*/ -}}
+{{ if .Params.showRelatedContent | default (site.Params.article.showRelatedContent | default false) }}
+  {{ $limit := site.Params.article.relatedContentLimit | default 3 }}
+  {{ $page := . }}
+  {{ with index (.GetTerms "topics") 0 }}
+    {{ $hub := . }}
+    {{ with first $limit (where $hub.Pages.ByDate.Reverse "Permalink" "ne" $page.Permalink) }}
+      <aside class="read-next print:hidden" aria-label="Read next">
+        <p class="read-next-kicker">Read next in <a href="{{ $hub.RelPermalink }}">{{ $hub.Title }}</a></p>
+        <div class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+          {{ range . }}{{ partial "article-link/card-related.html" . }}{{ end }}
+        </div>
+      </aside>
+    {{ end }}
+
+    {{ $others := slice }}
+    {{ range partial "topic/hubs.html" . }}
+      {{ if ne .Permalink $hub.Permalink }}{{ $others = $others | append . }}{{ end }}
+    {{ end }}
+    {{ with $others }}
+      {{ $last := sub (len .) 1 }}
+      <p class="topic-bridge print:hidden">
+        I also write about
+        {{- range $i, $h := . -}}
+          {{- if $i }}{{ if eq $i $last }} and {{ else }}, {{ end }}{{ else }} {{ end -}}
+          <a href="{{ $h.RelPermalink }}">{{ $h.Params.aboutLabel | default (lower $h.Title) }}</a>
+        {{- end -}}.
+      </p>
+    {{ end }}
+  {{ end }}
+{{ end }}

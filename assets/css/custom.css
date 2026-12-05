@@ -2,15 +2,16 @@
 
 /* ---------- Article layout ---------- */
 
-/* Wider article column than the theme's max-w-prose (65ch).
-   When a table of contents sidebar is shown, keep the theme's prose width so both fit. */
+/* Title and footer (Read next cards) span 56rem; the text column is narrower, about 70
+   characters of ET Book. When a table of contents sidebar is shown, keep the theme's prose
+   width so both fit. */
 article > #single_header,
 article > footer {
   max-width: 56rem;
 }
 
 article > section:not(:has(.toc)) .article-content {
-  max-width: 56rem;
+  max-width: 46rem;
 }
 
 .article-content figure img {
@@ -251,43 +252,6 @@ a.demo-card:hover .demo-btn {
   }
 }
 
-/* ---------- About page: interest chips ---------- */
-
-.interest-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
-
-.interest-chip {
-  display: inline-block;
-  padding: 0.4rem 1rem;
-  border-radius: 9999px;
-  background: rgb(var(--color-primary-50));
-  color: rgb(var(--color-primary-600));
-  font-weight: 500;
-  font-size: 0.9rem;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.interest-chip:hover {
-  background: rgb(var(--color-primary-500));
-  color: rgb(var(--color-neutral));
-}
-
-.dark .interest-chip {
-  background: rgb(var(--color-primary-900));
-  color: rgb(var(--color-primary-400));
-}
-
-.dark .interest-chip:hover {
-  background: rgb(var(--color-primary-500));
-  color: rgb(var(--color-neutral));
-}
-
 /* ---------- Light/dark featured images ---------- */
 
 /* Posts can ship light-mode.jpg next to featured.jpg (drawn on a dark background).
@@ -295,4 +259,297 @@ a.demo-card:hover .demo-btn {
 html.dark .featured-light,
 html:not(.dark) .featured-dark {
   display: none !important;
+}
+
+/* =====================================================================
+   Redesign prototype: Tufte-style typography and topic navigation.
+   Fonts: ET Book (MIT, static/fonts/et-book) for text; Source Serif 4
+   (OFL, static/fonts/source-serif-4) for tables, because ET Book has no
+   tabular figures and numbers would not line up in columns.
+   ===================================================================== */
+
+@font-face {
+  font-family: "et-book";
+  src: url("/fonts/et-book/et-book-roman-line-figures.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "et-book";
+  src: url("/fonts/et-book/et-book-display-italic-old-style-figures.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "et-book";
+  src: url("/fonts/et-book/et-book-bold-line-figures.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The theme's base styles use --font-sans for all text. */
+:root {
+  --font-sans: "et-book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+/* ET Book has a small x-height: set reading text larger than the theme's default. */
+.article-content,
+.topic-intro,
+.home-lede {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+/* Tufte-style headings: regular weight, italic section heads. */
+#single_header h1,
+.topic-title,
+.home-name {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.article-content h2,
+.article-content h3 {
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Tables: lining, tabular figures so numbers line up. */
+.article-content table {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 0.8em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ---------- Small-caps label ("Read next in ...") ---------- */
+
+.read-next-kicker {
+  margin: 0 0 1rem;
+  color: rgb(var(--color-neutral-500));
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dark .read-next-kicker {
+  color: rgb(var(--color-neutral-400));
+}
+
+.read-next-kicker a {
+  color: rgb(var(--color-primary-600));
+  text-decoration: none;
+}
+
+.dark .read-next-kicker a {
+  color: rgb(var(--color-primary-400));
+}
+
+/* ---------- Homepage ---------- */
+
+.home {
+  max-width: 64rem;
+  margin-top: 2rem;
+}
+
+.home-intro {
+  max-width: 48rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.home-avatar {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 9999px;
+}
+
+.home-name {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+@media (max-width: 639px) {
+  .home,
+  .topic-hub {
+    margin-top: 0;
+  }
+
+  .home-intro {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .home-avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .home-name {
+    font-size: 2.1rem;
+  }
+}
+
+.home-lede p {
+  margin: 0.35rem 0 0;
+  color: rgb(var(--color-neutral-600));
+}
+
+.dark .home-lede p {
+  color: rgb(var(--color-neutral-300));
+}
+
+.home-topic {
+  margin: 0 0 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(var(--color-neutral-300));
+}
+
+.dark .home-topic {
+  border-color: rgb(var(--color-neutral-700));
+}
+
+.home-topic-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.9rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.home-topic-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-topic-title a:hover {
+  color: rgb(var(--color-primary-600));
+}
+
+.home-topic-intro {
+  margin: 0 0 1.25rem;
+  color: rgb(var(--color-neutral-600));
+  font-size: 1.15rem;
+}
+
+.dark .home-topic-intro {
+  color: rgb(var(--color-neutral-400));
+}
+
+.home-more,
+.home-archive,
+.topic-feed {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+}
+
+.home-more a,
+.home-archive a,
+.topic-feed a {
+  color: rgb(var(--color-primary-600));
+  text-decoration: none;
+}
+
+.home-more a:hover,
+.home-archive a:hover,
+.topic-feed a:hover {
+  text-decoration: underline;
+}
+
+.dark .home-more a,
+.dark .home-archive a,
+.dark .topic-feed a {
+  color: rgb(var(--color-primary-400));
+}
+
+.home-archive {
+  margin-bottom: 3rem;
+}
+
+/* ---------- Topic hubs and the Projects page ---------- */
+
+.topic-hub {
+  max-width: 48rem;
+  margin-top: 2rem;
+}
+
+.topic-title {
+  margin: 0 0 1rem;
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.topic-intro {
+  max-width: 46rem;
+}
+
+/* Projects has no sections: its list sits right under the title. */
+.topic-list {
+  margin-top: 2rem;
+}
+
+.topic-section {
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(var(--color-neutral-300));
+}
+
+.dark .topic-section {
+  border-color: rgb(var(--color-neutral-700));
+}
+
+.topic-section > h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.7rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.topic-feed {
+  margin: 2rem 0 3rem;
+}
+
+/* ---------- End-of-post boxes ---------- */
+
+.read-next {
+  margin: 3rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(var(--color-neutral-300));
+}
+
+.dark .read-next {
+  border-color: rgb(var(--color-neutral-700));
+}
+
+.topic-bridge {
+  margin: 1.25rem 0 0;
+  color: rgb(var(--color-neutral-600));
+  font-size: 1.05rem;
+}
+
+.dark .topic-bridge {
+  color: rgb(var(--color-neutral-400));
+}
+
+/* Homepage cards: keep each topic's row short. */
+.home-cards .article-link__summary {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
