@@ -129,126 +129,175 @@ a.demo-card:hover .demo-btn {
   background: rgb(var(--color-primary-400));
 }
 
-/* ---------- About page: career/education timeline ---------- */
+/* ---------- About page: career and education timeline ---------- */
 
-.timeline {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 2rem;
-  position: relative;
-  margin: 1.5rem 0;
-  padding-bottom: 1rem;
-}
-
-.timeline-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  min-width: 140px;
-  max-width: 200px;
+/* One column, newest first: dates | logo on the line | role and place.
+   On phones the dates move above the role and the line sits at the left edge. */
+.cv {
+  margin: 0;
   padding: 0;
-  text-align: center;
+  list-style: none;
 }
 
-.timeline-marker {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
-  width: 100px;
-  height: 100px;
-  margin-bottom: 0.75rem;
-  border-radius: 12px;
-  background: rgb(var(--color-neutral));
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+.cv-item {
+  --cv-date: 8.75rem;
+  --cv-mark: 2.75rem;
+  --cv-gap: 1.25rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cv-date) var(--cv-mark) 1fr;
+  grid-template-areas: "date mark body";
+  column-gap: var(--cv-gap);
+  margin: 0;
+  padding: 0 0 2rem;
 }
 
-/* Logo tiles stay white in dark mode so dark/navy logos remain visible. */
-.dark .timeline-marker {
-  border: 1px solid rgb(var(--color-neutral-600));
-  box-shadow: none;
-}
-
-.timeline-marker a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
+/* The line runs from this logo's centre to the next one's, so it stops at the last entry. */
+.cv-item:not(:last-child)::before {
+  position: absolute;
+  top: calc(var(--cv-mark) / 2);
+  left: calc(var(--cv-date) + var(--cv-gap) + var(--cv-mark) / 2 - 0.5px);
+  width: 1px;
   height: 100%;
+  background: rgb(var(--color-neutral-300));
+  content: "";
 }
 
-.timeline-marker a:hover {
-  background: none;
+.dark .cv-item:not(:last-child)::before {
+  background: rgb(var(--color-neutral-600));
 }
 
-.timeline-marker img {
-  width: 76px;
-  height: 76px;
-  object-fit: contain;
-  pointer-events: none;
-}
-
-.timeline-marker img:hover {
-  transform: none;
-  filter: none;
-}
-
-.timeline-content h3 {
-  margin: 0 0 0.3rem 0;
-  font-size: 0.95rem;
-}
-
-.timeline-date {
-  display: block;
-  color: rgb(var(--color-primary-700)); /* primary-500 was 3.7:1 on white, below WCAG AA */
-  font-weight: 500;
-  font-size: 0.8rem;
-}
-
-.dark .timeline-date {
-  color: rgb(var(--color-primary-400));
-}
-
-.timeline-location {
-  display: block;
+.cv-date {
+  grid-area: date;
+  margin: 0;
+  padding-top: 0.75rem;
   color: rgb(var(--color-neutral-500));
-  font-size: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  text-align: right;
+  white-space: nowrap;
 }
 
-.dark .timeline-location {
+.dark .cv-date {
   color: rgb(var(--color-neutral-400));
 }
 
-@media (max-width: 640px) {
-  .timeline {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.5rem;
+.cv-mark {
+  grid-area: mark;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cv-mark);
+  height: var(--cv-mark);
+  border: 1px solid rgb(var(--color-neutral-300));
+  border-radius: 10px;
+  /* Logos are drawn for a white background, so the tile stays white in dark mode. */
+  background: #fff;
+}
+
+.dark .cv-mark {
+  border-color: rgb(var(--color-neutral-600));
+}
+
+.cv-mark img {
+  width: 70%;
+  height: 70%;
+  margin: 0;
+  object-fit: contain;
+}
+
+/* The current role: accent date and a ring round its logo. */
+.cv-current .cv-date {
+  color: rgb(var(--color-primary-700));
+}
+
+.dark .cv-current .cv-date {
+  color: rgb(var(--color-primary-400));
+}
+
+.cv-current .cv-mark {
+  border-color: rgb(var(--color-primary-600));
+  box-shadow: 0 0 0 3px rgb(var(--color-primary-100));
+}
+
+.dark .cv-current .cv-mark {
+  border-color: rgb(var(--color-primary-400));
+  box-shadow: 0 0 0 3px rgb(var(--color-primary-900));
+}
+
+.cv-body {
+  grid-area: body;
+  padding-top: 0.45rem;
+}
+
+.cv-role {
+  margin: 0;
+  color: rgb(var(--color-neutral-900));
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.dark .cv-role {
+  color: rgb(var(--color-neutral));
+}
+
+.cv-org {
+  margin: 0.15rem 0 0;
+  color: rgb(var(--color-neutral-600));
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.dark .cv-org {
+  color: rgb(var(--color-neutral-400));
+}
+
+.cv-org a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--color-neutral-300));
+  text-underline-offset: 0.15em;
+}
+
+.cv-org a:hover {
+  color: rgb(var(--color-primary-600));
+  text-decoration-color: currentColor;
+}
+
+.dark .cv-org a {
+  text-decoration-color: rgb(var(--color-neutral-600));
+}
+
+.dark .cv-org a:hover {
+  color: rgb(var(--color-primary-400));
+}
+
+@media (max-width: 639px) {
+  .cv-item {
+    --cv-mark: 2.5rem;
+    --cv-gap: 1rem;
+    grid-template-columns: var(--cv-mark) 1fr;
+    grid-template-areas:
+      "mark date"
+      "mark body";
+    padding-bottom: 1.75rem;
   }
 
-  .timeline-item {
-    flex-direction: row;
-    gap: 1rem;
-    max-width: 100%;
+  .cv-item:not(:last-child)::before {
+    left: calc(var(--cv-mark) / 2 - 0.5px);
+  }
+
+  .cv-date {
+    padding-top: 0.1rem;
+    font-size: 0.9rem;
     text-align: left;
   }
 
-  .timeline-marker {
-    width: 64px;
-    height: 64px;
-    margin-bottom: 0;
-  }
-
-  .timeline-marker img {
-    width: 48px;
-    height: 48px;
-  }
-
-  .timeline-content h3 {
-    font-size: 0.9rem;
+  .cv-body {
+    padding-top: 0.1rem;
   }
 }
 

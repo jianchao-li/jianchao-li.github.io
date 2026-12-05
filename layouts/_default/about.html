@@ -1,0 +1,50 @@
+{{- /*
+  The About page (layout: "about"), laid out like the topic hubs, with one vertical timeline
+  of career and education from the page's `timeline` front matter, newest first.
+  Each entry: dates on the left, the organisation's logo on the line, then role and place.
+*/ -}}
+{{ define "main" }}
+  {{ $page := . }}
+  <article class="topic-hub">
+    <header>
+      <h1 class="topic-title">{{ .Title }}</h1>
+    </header>
+
+    {{ with .Content }}
+      <section class="topic-intro prose dark:prose-invert">{{ . }}</section>
+    {{ end }}
+
+    {{ with .Params.timeline }}
+      <section class="topic-section">
+        <h2>Career and education</h2>
+        <ol class="cv">
+          {{ range . }}
+            {{ $e := . }}
+            <li class="cv-item{{ if not .end }} cv-current{{ end }}">
+              <p class="cv-date">
+                <time datetime="{{ .start }}">{{ template "cv-date" .start }}</time>&thinsp;&ndash;&thinsp;{{ with .end }}<time datetime="{{ . }}">{{ template "cv-date" . }}</time>{{ else }}present{{ end }}
+              </p>
+              <div class="cv-mark" aria-hidden="true">
+                {{ with $page.Resources.GetMatch .logo }}
+                  <img class="nozoom" src="{{ .RelPermalink }}" alt="" width="40" height="40" loading="lazy" decoding="async">
+                {{ end }}
+              </div>
+              <div class="cv-body">
+                <h3 class="cv-role">{{ .role }}</h3>
+                <p class="cv-org">
+                  {{- with .url }}<a href="{{ . }}" rel="noopener">{{ $e.org }}</a>{{ else }}{{ .org }}{{ end -}}
+                  {{- with .place }} &middot; {{ . }}{{ end -}}
+                </p>
+              </div>
+            </li>
+          {{ end }}
+        </ol>
+      </section>
+    {{ end }}
+  </article>
+{{ end }}
+
+{{- /* "2026-09" -> "Sep 2026" */ -}}
+{{ define "cv-date" }}
+  {{- (time.AsTime (printf "%s-01" .)).Format "Jan 2006" -}}
+{{ end }}
