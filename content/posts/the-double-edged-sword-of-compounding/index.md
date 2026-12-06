@@ -369,7 +369,14 @@ options: {
     legend: {
       labels: {
         usePointStyle: true,
-        pointStyle: 'line'
+        pointStyle: 'line',
+        pointStyleWidth: 30,
+        generateLabels: function(chart) {
+          return Chart.defaults.plugins.legend.labels.generateLabels(chart).map(function(item) {
+            item.lineDash = chart.data.datasets[item.datasetIndex].borderDash || [];
+            return item;
+          });
+        }
       }
     },
     tooltip: {
@@ -635,7 +642,14 @@ options: {
     legend: {
       labels: {
         usePointStyle: true,
-        pointStyle: 'line'
+        pointStyle: 'line',
+        pointStyleWidth: 30,
+        generateLabels: function(chart) {
+          return Chart.defaults.plugins.legend.labels.generateLabels(chart).map(function(item) {
+            item.lineDash = chart.data.datasets[item.datasetIndex].borderDash || [];
+            return item;
+          });
+        }
       }
     },
     tooltip: {
@@ -660,7 +674,7 @@ I have seen people ask this question when evaluating whether to select a fund: "
 
 ## Summary
 
-[John C. Bogle](https://en.wikipedia.org/wiki/John_C._Bogle) aptly summarized the concepts discussed in this post as "The magic of compounding investment returns" and "The tyranny of compounding investment costs" in his book, [The Little Book of Common Sense Investing](https://en.wikipedia.org/wiki/The_Little_Book_of_Common_Sense_Investing). This post is heavily inspired by Mr. Bogle's insights.
+[John C. Bogle](https://en.wikipedia.org/wiki/John_C._Bogle) aptly summarized the concepts discussed in this post in his book, [The Little Book of Common Sense Investing](https://en.wikipedia.org/wiki/The_Little_Book_of_Common_Sense_Investing): "the miracle of compounding returns is overwhelmed by the tyranny of compounding costs." This post is heavily inspired by Mr. Bogle's insights.
 
 ## Disclaimers
 

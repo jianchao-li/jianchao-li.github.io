@@ -44,7 +44,7 @@ showComments: false
 
 [Portfolio Playground](https://portfolio-playground-frontend.vercel.app/) lets you build custom investment portfolios from real market data, visualize their historical performance, and compare key risk/return metrics side by side. Here's what it can do.
 
-**Portfolio Builder.** You search for any ticker symbol with autocomplete powered by [yfinance](https://ranaroussi.github.io/yfinance/#), assign percentage weights, and create a named portfolio. Want to compare a tech-heavy portfolio against a diversified index fund? Build both and see the results immediately.
+**Portfolio Builder.** You search for any ticker symbol with autocomplete powered by Yahoo Finance search, assign percentage weights, and create a named portfolio. Want to compare a tech-heavy portfolio against a diversified index fund? Build both and see the results immediately.
 
 **Preset Portfolios.** For quick benchmarking, there are one-click presets: S&P 500 (VOO), NASDAQ 100 (QQQ), Developed Markets ex-US (VEA), Emerging Markets (VWO), Gold (GLD), Bitcoin (IBIT), and Volatility (VIXY). These make it easy to compare your custom portfolio against common benchmarks.
 
@@ -67,7 +67,7 @@ For the story of how I built it with 100% AI-written code, see [Vibe Coding Port
 ## Methodology
 
 - Prices are daily adjusted closes from Yahoo Finance (via yfinance), so dividends and splits are reflected.
-- Each portfolio is buy-and-hold with no rebalancing: weights are set on the start date and then drift with market movements.
+- By default, each portfolio is buy-and-hold: weights are set on the start date and then drift with market movements. You can choose monthly, quarterly or annual rebalancing instead.
 - Calculations are done in USD, and assets are assumed to be USD-priced; other currencies are applied as a conversion of the USD result.
 - Annualized figures assume 252 trading days per year. The Sharpe ratio uses the average 3-month US T-bill yield as the risk-free rate, regardless of the display currency.
 - A portfolio's history is limited by its youngest asset, so recently launched tickers (e.g. IBIT, launched in 2024) give short histories.

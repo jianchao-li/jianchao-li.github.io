@@ -18,13 +18,13 @@ Fully convolutional networks, or FCNs, were proposed by [Jonathan Long](http://p
 
 Semantic segmentation is a task in which given an image, we need to assign a semantic label (like cat, dog, person, background etc.) to each of its pixels. The following are some examples taken from [The PASCAL VOC data sets](http://host.robots.ox.ac.uk/pascal/VOC/) with different colors representing different semantic classes.
 
-{{< figure src="pascalvoc.png" alt="PASCAL VOC semantic segmentation examples showing four images (a motorcyclist, a dining table with chairs, a living room with a Christmas tree, and a bedroom with sofas) alongside their corresponding segmentation masks with different colors representing object classes" caption="**Figure 1.** PASCAL VOC semantic segmentation examples with images and their corresponding segmentation masks." >}}
+{{< figure src="pascalvoc.png" alt="PASCAL VOC semantic segmentation examples showing four images (a motorcyclist, a dining table with chairs, a living room with a Christmas tree, and a bedroom with sofas) alongside their corresponding segmentation masks with different colors representing object classes" caption="**Figure 1.** PASCAL VOC semantic segmentation examples with images and their corresponding segmentation masks. Source: [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/)." >}}
 
 The PASCAL VOC data sets define 20 semantic classes: aeroplane, bicycle, bird, boat, bottle, bus, car, cat, chair, cow, dining table, dog, horse, motorbike, person, potted plant, sheep, sofa, train, and tv/monitor. Actually these are all *object* classes. For pixels falling into non-object classes (which are called *stuff*) like sky, they will be labeled as "background".
 
 Some later semantic segmentation data sets like [The Cityscapes Dataset](https://www.cityscapes-dataset.com/) and [The COCO-Stuff dataset](https://github.com/nightrome/cocostuff) account for both object and stuff classes. The following are some examples taken from the COCO-Stuff dataset, with class names also shown.
 
-{{< figure src="cocostuff.png" alt="COCO-Stuff dataset examples arranged in a 3x2 grid, each showing an original image paired with its dense segmentation map labeling both object and stuff classes such as person, tree, clouds, grass, river, boat, elephant, giraffe, sea, and building" caption="**Figure 2.** COCO-Stuff dataset examples with dense segmentation maps labeling both object and stuff classes." >}}
+{{< figure src="cocostuff.png" alt="COCO-Stuff dataset examples arranged in a 3x2 grid, each showing an original image paired with its dense segmentation map labeling both object and stuff classes such as person, tree, clouds, grass, river, boat, elephant, giraffe, sea, and building" caption="**Figure 2.** COCO-Stuff dataset examples with dense segmentation maps labeling both object and stuff classes. Source: [COCO-Stuff](https://github.com/nightrome/cocostuff)." >}}
 
 ## How to use CNNs for segmentation
 
@@ -32,9 +32,9 @@ Back in 2015, convolutional neural networks (CNNs) have achieved tremendous succ
 
 However, in semantic segmentation, we need pixel-wise dense predictions instead of just a single label. For example, for a 256x128 image, the segmentation mask is also of size 256x128. We need to use CNNs to generate a predicted mask and then compute the loss between it and the ground truth one.
 
-I was working on object segmentation at the end of 2014. Object segmentation is arguably much simpler than semantic segmentation in that it only classifies the pixels into two classes: the background and the foreground (a specific object, like pedestrian, horse, bird etc.). The following are some examples taken from [Caltech-UCSD Birds-200-2011](http://www.vision.caltech.edu/visipedia/CUB-200-2011.html) with the object masks shown below the images.
+I was working on object segmentation at the end of 2014. Object segmentation is arguably much simpler than semantic segmentation in that it only classifies the pixels into two classes: the background and the foreground (a specific object, like pedestrian, horse, bird etc.). The following are some examples taken from [Caltech-UCSD Birds-200-2011](https://www.vision.caltech.edu/datasets/cub_200_2011/) with the object masks shown below the images.
 
-{{< figure src="cub200.png" alt="CUB-200-2011 bird dataset examples showing four bird photographs in the top row with their corresponding binary foreground-background segmentation masks below, where white silhouettes represent the bird regions against a black background" caption="**Figure 3.** CUB-200-2011 bird dataset examples with binary foreground-background segmentation masks." >}}
+{{< figure src="cub200.png" alt="CUB-200-2011 bird dataset examples showing four bird photographs in the top row with their corresponding binary foreground-background segmentation masks below, where white silhouettes represent the bird regions against a black background" caption="**Figure 3.** CUB-200-2011 bird dataset examples with binary foreground-background segmentation masks. Source: [Caltech-UCSD Birds-200-2011](https://www.vision.caltech.edu/datasets/cub_200_2011/)." >}}
 
 Since CNNs are good at handling fixed-size data, a simple idea is to fix both the sizes of the image and the object mask. Then we set the number of output units of the last fully connected layer to be equal to the number of mask elements.
 
@@ -140,7 +140,7 @@ There is a nice visualization of the 16-layer VGG in [netscope](http://ethereon.
 
 Now you are ready to embrace the idea of FCNs. It is fairly simple: first downsample the image to smaller feature maps and then upsample them to the segmentation masks (of the same size as the image). [CS231n 2018 Lecture 11](http://cs231n.stanford.edu/slides/2018/cs231n_2018_lecture11.pdf) has the following nice illustration which summarizes this process. Actually I think the \(D_3 \times H/4 \times W/4\) of Low-res should be \(D_3 \times H/8 \times W/8\). Anyway, you can just ignore the captions. The picture has reflected the core idea.
 
-{{< figure src="fcn.png" alt="FCN architecture diagram showing an input image of cows being downsampled through convolutional layers to progressively lower resolutions and then upsampled back to the original resolution to produce a pixel-wise segmentation prediction map" caption="**Figure 5.** FCN architecture: downsampling through convolutions and upsampling back to produce pixel-wise predictions." >}}
+{{< figure src="fcn.png" alt="FCN architecture diagram showing an input image of cows being downsampled through convolutional layers to progressively lower resolutions and then upsampled back to the original resolution to produce a pixel-wise segmentation prediction map" caption="**Figure 5.** FCN architecture: downsampling through convolutions and upsampling back to produce pixel-wise predictions. Source: [CS231n 2018 Lecture 11](http://cs231n.stanford.edu/slides/2018/cs231n_2018_lecture11.pdf)." >}}
 
 To gain more understanding, let's walk through a concrete example - [voc-fcn32s](https://github.com/shelhamer/fcn.berkeleyvision.org/blob/master/voc-fcn32s/val.prototxt), an adaptation of the 16-layer VGG into an FCN for semantic segmentation in the PASCAL VOC data sets. Since this dataset has 21 classes, we need to learn 21 segmentation masks.
 
@@ -515,7 +515,7 @@ P_{i}^{\text{compound}} &= S_1S_2 \dots S_{i - 1}P^\prime_i + S_1S_2 \dots S_{i 
 \end{aligned}
 \end{equation}\tag{31}$$
 
-Equations (30) and (31) are actually how [MXNet](https://github.com/apache/incubator-mxnet/blob/master/example/fcn-xs/symbol_fcnxs.py) compute the compound stride and compound offset. Let's dive into the codes to see how it is implemented.
+Equations (30) and (31) are actually how [MXNet](https://github.com/apache/incubator-mxnet/blob/master/example/fcn-xs/symbol_fcnxs.py) (Apache License 2.0) compute the compound stride and compound offset. Let's dive into the codes to see how it is implemented.
 
 In function `filter_map`, a convolution with parameters \(K\) (`kernel`), \(S\) (`stride`) and \(P\) (`pad`) is reparameterized to \(S\) (`stride`) and \(P^\prime_i\). `(kernel-stride)/2-pad` is just \(P^\prime_i\) according to equation (11).
 
@@ -591,7 +591,7 @@ We may combine more resolutions in the same way. In voc-fcn8s, we generate one m
 
 In voc-fcn8s, one more intermediate resolution `pool3` is incorporated. From voc-fcn32s, voc-fcn16s to voc-fcn8s, more intermediate resolutions are incorporated and the results will contain more details, as shown below (taken from the [FCN paper](https://arxiv.org/pdf/1411.4038.pdf)).
 
-{{< figure src="details.png" alt="Comparison of segmentation results from FCN-32s, FCN-16s, FCN-8s, and ground truth, showing progressively finer detail and sharper boundaries as more intermediate resolutions are incorporated, with the FCN-8s output most closely matching the ground truth" caption="**Figure 9.** Segmentation results from FCN-32s, FCN-16s, and FCN-8s compared to ground truth." >}}
+{{< figure src="details.png" alt="Comparison of segmentation results from FCN-32s, FCN-16s, FCN-8s, and ground truth, showing progressively finer detail and sharper boundaries as more intermediate resolutions are incorporated, with the FCN-8s output most closely matching the ground truth" caption="**Figure 9.** Segmentation results from FCN-32s, FCN-16s, and FCN-8s compared to ground truth. Source: Figure 4 of the [FCN paper](https://arxiv.org/abs/1411.4038)." >}}
 
 ## Conclusion
 We cover fully convolutional networks in great detail. To summarize, we have learned:
