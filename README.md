@@ -47,6 +47,7 @@ jianchao-li.github.io/
 │   │   ├── schema.html                  # JSON-LD @graph: WebSite, Person, ProfilePage, BlogPosting, breadcrumbs
 │   │   ├── vendor.html                  # Blowfish vendor scripts; jQuery only with the gallery shortcode
 │   │   └── home/custom.html             # Topic-led homepage (homepage.layout = "custom")
+│   ├── shortcodes/playground.html       # Deep link into Portfolio Playground under a chart or table
 │   ├── 404.html         # Custom 404 page
 │   ├── home.rss.xml     # Home RSS feed: posts only
 │   └── robots.txt       # robots.txt template
@@ -61,6 +62,7 @@ jianchao-li.github.io/
 - `description` in front matter drives the meta description, og:description and JSON-LD; `summary` is only the list-card text. Keep descriptions under about 160 characters.
 - The author's Person facts (job, employer, schools, `sameAs` profiles) live in `[en.params.author]` in `config/_default/languages.toml`. Keep them consistent with `content/about/index.md`.
 - Posts are grouped by a single `topics` value (investing, ai, software-engineering); there are no tags. The topic hubs live at `/investing/`, `/ai/` and `/software-engineering/` (`content/topics/`, `layouts/topics/term.html`) and are indexable. Every hub has the same layout: a one-line intro, then all its posts, newest first. A hub's optional `tools` list (Investing: Portfolio Playground) shows those project pages above the posts. The Projects page (`layouts/projects/list.html`) and the all-posts archive (`layouts/posts/list.html`, one section per year, on a single page) use the same layout. So does About (`layouts/_default/about.html`), whose career and education timeline comes from `timeline` in `content/about/index.md`. The homepage stacks the hubs one after another, each with its newest 3 posts as featured-image cards, and each post ends with "Read next" cards for the newest other posts in its topic.
+- Portfolio Playground, the backtesting app, is linked from three places, all built from `playgroundURL` in `config/_default/params.toml`: the `playground` shortcode (a caption-sized link under a chart or table that uses market data, opening the app preloaded with that scenario; its parameters are documented in `layouts/shortcodes/playground.html`), the investing hub's `playgroundStarts` (ready-made backtests under the Tools card) and its `playgroundNote` (one line after each investing post's "Read next" cards). The project page and older posts still hard-code the app's URL.
 - Old tag pages redirect through `aliases`: each `/tags/<name>/` goes to the topic hub or project it was about (e.g. `/tags/finance/` to `/investing/`, `/tags/pytorch/` to `/ai/`, `/tags/yfinance/` to the Portfolio Playground project), and `/tags/` and `/categories/` go to `/posts/`. Keep these when renaming hubs or projects.
 - `head.html`, `schema.html` and `vendor.html` override Blowfish v2.97.0. Re-diff them against the theme when updating the submodule.
 - The static demo pages under `static/demos/` hard-code their canonical URL host.

@@ -9,7 +9,8 @@
       <section class="topic-intro prose dark:prose-invert">{{ . }}</section>
     {{ end }}
 
-    {{- /* Optional `tools` in the hub's front matter: project pages listed above the posts. */}}
+    {{- /* Optional `tools` in the hub's front matter: project pages listed above the posts,
+           then optional `playgroundStarts` (label, path): links into Portfolio Playground. */}}
     {{ with .Params.tools }}
       {{ $tools := slice }}
       {{ range . }}{{ with site.GetPage . }}{{ $tools = $tools | append . }}{{ end }}{{ end }}
@@ -19,6 +20,16 @@
           <div class="space-y-10 w-full">
             {{ range . }}{{ partial "article-link/simple.html" . }}{{ end }}
           </div>
+          {{ $base := site.Params.playgroundURL }}
+          {{ with and $base $hub.Params.playgroundStarts }}
+            <p class="tool-starts">
+              Ready-made backtests:
+              {{- range $i, $s := . -}}
+                {{- if $i }} &middot;{{ end }}
+                <a href="{{ urls.JoinPath $base $s.path }}" target="_blank" rel="noopener">{{ $s.label }}</a>
+              {{- end -}}
+            </p>
+          {{ end }}
         </section>
       {{ end }}
     {{ end }}

@@ -597,6 +597,42 @@ html:not(.dark) .featured-dark {
   color: rgb(var(--color-neutral-400));
 }
 
+/* ---------- Portfolio Playground links ---------- */
+
+/* Under a chart or table (shortcodes/playground.html): caption-sized, kept close to the caption above. */
+.article-content .playground-link {
+  margin-top: -0.75em;
+  font-size: 0.8em;
+}
+
+.article-content .playground-link a::after {
+  content: " \2197";
+}
+
+/* "Ready-made backtests" under the Tools cards on a topic hub. */
+.tool-starts {
+  margin: 1.5rem 0 0;
+  color: rgb(var(--color-neutral-600));
+  font-size: 1rem;
+}
+
+.dark .tool-starts {
+  color: rgb(var(--color-neutral-400));
+}
+
+.tool-starts a {
+  color: rgb(var(--color-primary-600));
+  text-decoration: none;
+}
+
+.tool-starts a:hover {
+  text-decoration: underline;
+}
+
+.dark .tool-starts a {
+  color: rgb(var(--color-primary-400));
+}
+
 /* Homepage cards: keep each topic's row short. */
 .home-cards .article-link__summary {
   -webkit-line-clamp: 3;

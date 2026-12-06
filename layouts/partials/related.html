@@ -1,6 +1,7 @@
 {{- /*
   Overrides Blowfish's related.html with a topic-aware "Read next" box:
   the newest other posts in the same topic, as featured-image cards,
+  a line pointing to Portfolio Playground when the hub sets playgroundNote,
   then one line pointing to the other topics ("I also write about ...").
 */ -}}
 {{ if .Params.showRelatedContent | default (site.Params.article.showRelatedContent | default false) }}
@@ -15,6 +16,14 @@
           {{ range . }}{{ partial "article-link/card-related.html" . }}{{ end }}
         </div>
       </aside>
+    {{ end }}
+
+    {{ if and $hub.Params.playgroundNote site.Params.playgroundURL }}
+      <p class="topic-bridge print:hidden">
+        You can test portfolio ideas on real market data with
+        <a href="{{ site.Params.playgroundURL }}" target="_blank" rel="noopener">Portfolio Playground</a>,
+        a free backtesting tool I built.
+      </p>
     {{ end }}
 
     {{ $others := slice }}

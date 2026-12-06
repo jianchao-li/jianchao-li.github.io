@@ -8,6 +8,11 @@ defaultSocialImage = "img/social.jpg"
 enableSearch = true
 enableCodeCopy = true
 
+# Portfolio Playground, the backtesting web app (github.com/jianchao-li/portfolio-playground).
+# Links to it are built from this URL: the playground shortcode, the investing hub's
+# ready-made backtests, and the line after each investing post.
+playgroundURL = "https://portfolio-playground-frontend.vercel.app/"
+
 [header]
   layout = "fixed"
 

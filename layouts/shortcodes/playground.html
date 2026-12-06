@@ -1,0 +1,37 @@
+{{- /*
+  A caption-sized link that opens Portfolio Playground (site param playgroundURL)
+  preloaded with a scenario, in a new tab. Put it right under a chart or table
+  that uses market data, so readers can explore that data further.
+
+  Parameters, in the app's URL format (portfolio-playground/frontend/src/lib/urlState.ts):
+    portfolios  required; ";"-separated. A custom mix is "Name~SYMBOL:weight,SYMBOL:weight"
+                (weights in %), a preset is "@VOO".
+    start, end  optional dates, YYYY-MM-DD
+    rebalance   optional: monthly, quarterly or annually (default: buy-and-hold)
+    currency    optional, e.g. EUR (default: USD)
+    inflation   optional: "true" for returns after US inflation (USD only)
+  The inner text is the link text.
+
+  {{< playground portfolios="60/40~SPY:60,AGG:40; @VOO" start="2022-01-01" end="2022-12-31" >}}
+  See this in Portfolio Playground
+  {{< /playground >}}
+*/ -}}
+{{- $base := site.Params.playgroundURL -}}
+{{- if not $base -}}
+  {{- errorf "playground shortcode (%s): set playgroundURL in config/_default/params.toml" .Position -}}
+{{- end -}}
+{{- $portfolios := .Get "portfolios" -}}
+{{- if not $portfolios -}}
+  {{- errorf "playground shortcode (%s): the portfolios parameter is required" .Position -}}
+{{- end -}}
+{{- $query := slice "v=1" -}}
+{{- range split $portfolios ";" -}}
+  {{- with trim . " " }}{{ $query = $query | append (printf "p=%s" (urlquery .)) }}{{ end -}}
+{{- end -}}
+{{- with .Get "start" }}{{ $query = $query | append (printf "s=%s" (urlquery .)) }}{{ end -}}
+{{- with .Get "end" }}{{ $query = $query | append (printf "e=%s" (urlquery .)) }}{{ end -}}
+{{- with .Get "rebalance" }}{{ $query = $query | append (printf "r=%s" (urlquery .)) }}{{ end -}}
+{{- with .Get "currency" }}{{ $query = $query | append (printf "c=%s" (urlquery .)) }}{{ end -}}
+{{- if eq (.Get "inflation") "true" }}{{ $query = $query | append "i=1" }}{{ end -}}
+{{- $text := trim .Inner " \n" | default "Explore this in Portfolio Playground" -}}
+<p class="playground-link print:hidden"><a href="{{ printf "%s?%s" $base (delimit $query "&") }}" target="_blank" rel="noopener">{{ $text | .Page.RenderString }}</a></p>
