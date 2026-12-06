@@ -13,6 +13,10 @@ enableCodeCopy = true
 # ready-made backtests, and the line after each investing post.
 playgroundURL = "https://portfolio-playground-frontend.vercel.app/"
 
+# Footer copyright line ({ year } is the build year). Views-are-my-own covers posts on AI,
+# since the About page and JSON-LD name the current employer.
+copyright = "&copy; { year } Jianchao Li. Views are my own, not my employer's."
+
 [header]
   layout = "fixed"
 

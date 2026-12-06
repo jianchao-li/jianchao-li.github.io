@@ -46,3 +46,9 @@
   pre = "rss"
   url = "/index.xml"
   weight = 37
+
+# Footer: shown above the copyright line (Blowfish footer.html).
+[[footer]]
+  name = "Privacy"
+  pageRef = "privacy"
+  weight = 10

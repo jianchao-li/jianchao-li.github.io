@@ -36,6 +36,7 @@ jianchao-li.github.io/
 ├── content/
 │   ├── about/           # About page with professional timeline
 │   ├── posts/           # Blog posts
+│   ├── privacy/         # Privacy notice (linked from the footer); update it when adding trackers or embeds
 │   ├── projects/        # Project showcases
 │   └── topics/          # Topic hubs (investing, ai, software-engineering)
 ├── layouts/
@@ -69,4 +70,4 @@ jianchao-li.github.io/
 
 ## License
 
-Content is copyright Jianchao Li. The [Blowfish theme](https://github.com/nunocoracao/blowfish) is MIT licensed.
+Content is copyright Jianchao Li, except third-party figures, which credit their sources in the caption. The [Blowfish theme](https://github.com/nunocoracao/blowfish) is MIT licensed.

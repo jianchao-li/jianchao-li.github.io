@@ -10,7 +10,7 @@ showReadingTime: false
 showComments: false
 ---
 
-A collection of interactive demos showcasing machine learning models running directly in your browser. These demos use [Transformers.js](https://huggingface.co/docs/transformers.js) to run inference locally — **your data never leaves your device**.
+A collection of interactive demos showcasing machine learning models running directly in your browser. These demos use [Transformers.js](https://huggingface.co/docs/transformers.js) to run inference locally — **your images and questions never leave your device**.
 
 <div class="demo-grid">
   <div class="demo-card">
@@ -40,4 +40,4 @@ The VQA model is large: use a desktop browser on an unmetered connection.
 
 ## Privacy
 
-Since these models run entirely in your browser, your images never leave your device. No data is sent to any server.
+Since these models run entirely in your browser, your images and questions are never uploaded. The pages still download the models from Hugging Face and use Google Analytics; see [Privacy](/privacy/).
