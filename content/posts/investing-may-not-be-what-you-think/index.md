@@ -253,7 +253,3 @@ But notice the second half of Bogle's rule: standing still is the right move onl
 ## Summary
 
 Investing is owning businesses for what they earn; picking stocks or trading them for their next price move is closer to speculation. Since even professionals can't reliably pick the winners, own all of them through a low-cost index fund and hold it for the long term: the market's return is surprisingly hard to beat, but surprisingly easy to earn. That is simple, but not easy. The hard part is not forecasting; it is aiming for average and standing still, after buying right, when everyday wisdom says otherwise.
-
-## Disclaimers
-
-I am not a professional investor or financial advisor, nor do I claim to be. You are solely responsible for your financial decisions. I do not accept responsibility for any inaccuracies in this blog post. The content reflects my personal research and understanding and should not be interpreted as professional advice.

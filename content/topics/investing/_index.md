@@ -17,6 +17,8 @@ playgroundStarts:
   - { label: "VOO vs VEA", path: "compare/voo-vs-vea" }
 # After each post on this hub, below "Read next": one line pointing to Portfolio Playground.
 playgroundNote: true
+# After each post on this hub, above "Read next": one line linking to the Disclaimer page (content/disclaimer).
+disclaimerNote: true
 ---
 
 Posts on low-cost index investing, explained from first principles.

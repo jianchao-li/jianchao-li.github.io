@@ -47,8 +47,4 @@ When things move this fast, ambition grows. In traditional development, the time
 
 In my [previous post](/posts/why-every-software-engineer-should-use-ai/), I wrote about engineers shifting from coders to orchestrators. Building [Portfolio Playground](https://portfolio-playground-frontend.vercel.app/) was that shift in practice — I focused on product decisions and direction, AI handled the implementation. If you're curious, check out the [live app](https://portfolio-playground-frontend.vercel.app/) or the [source code on GitHub](https://github.com/jianchao-li/portfolio-playground).
 
-## Disclaimers
-
-This post and the accompanying [webapp](https://portfolio-playground-frontend.vercel.app/) are for informational and educational purposes only. I am not a professional investor or financial advisor, nor do I claim to be, and use of [this webapp](https://portfolio-playground-frontend.vercel.app/) does not create an advisory relationship. Data may be inaccurate, delayed, or incomplete, and I do not accept responsibility for any such inaccuracies. The content reflects my personal research and understanding and should not be interpreted as professional advice. You are solely responsible for your financial decisions — consult a qualified financial professional before making investment decisions.
-
-The [webapp](https://portfolio-playground-frontend.vercel.app/) is deployed using free tiers of [Render](https://render.com/) and [Vercel](https://vercel.com/), so its availability is not guaranteed.
+Portfolio Playground is for education, not financial advice. See its [terms of use](https://portfolio-playground-frontend.vercel.app/terms).

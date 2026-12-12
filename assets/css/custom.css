@@ -597,6 +597,17 @@ html:not(.dark) .featured-dark {
   color: rgb(var(--color-neutral-400));
 }
 
+/* Investing posts (hub param disclaimerNote): one line linking to /disclaimer/. */
+.disclaimer-note {
+  margin: 1.5rem 0 0;
+  color: rgb(var(--color-neutral-500));
+  font-size: 0.9rem;
+}
+
+.dark .disclaimer-note {
+  color: rgb(var(--color-neutral-400));
+}
+
 /* ---------- Portfolio Playground links ---------- */
 
 /* Under a chart or table (shortcodes/playground.html): caption-sized, kept close to the caption above. */

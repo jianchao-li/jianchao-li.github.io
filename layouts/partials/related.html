@@ -3,7 +3,19 @@
   the newest other posts in the same topic, as featured-image cards,
   a line pointing to Portfolio Playground when the hub sets playgroundNote,
   then one line pointing to the other topics ("I also write about ...").
+  Before all of that, when the hub sets disclaimerNote, one line linking to
+  the site's Disclaimer page; it shows even with related content turned off.
 */ -}}
+{{ with .GetTerms "topics" }}
+  {{ if (index . 0).Params.disclaimerNote }}
+    {{ with site.GetPage "/disclaimer" }}
+      <p class="disclaimer-note">
+        This post shares my own research, not financial advice. See the
+        <a href="{{ .RelPermalink }}">disclaimer</a>.
+      </p>
+    {{ end }}
+  {{ end }}
+{{ end }}
 {{ if .Params.showRelatedContent | default (site.Params.article.showRelatedContent | default false) }}
   {{ $limit := site.Params.article.relatedContentLimit | default 3 }}
   {{ $page := . }}

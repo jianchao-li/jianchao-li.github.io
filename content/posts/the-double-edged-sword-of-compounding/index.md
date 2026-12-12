@@ -675,7 +675,3 @@ I have seen people ask this question when evaluating whether to select a fund: "
 ## Summary
 
 [John C. Bogle](https://en.wikipedia.org/wiki/John_C._Bogle) aptly summarized the concepts discussed in this post in his book, [The Little Book of Common Sense Investing](https://en.wikipedia.org/wiki/The_Little_Book_of_Common_Sense_Investing): "the miracle of compounding returns is overwhelmed by the tyranny of compounding costs." This post is heavily inspired by Mr. Bogle's insights.
-
-## Disclaimers
-
-I am not a professional investor or financial advisor, nor do I claim to be. You are solely responsible for your financial decisions. I do not accept responsibility for any inaccuracies in this blog post. The content reflects my personal research and understanding and should not be interpreted as professional advice.

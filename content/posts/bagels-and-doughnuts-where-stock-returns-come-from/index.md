@@ -373,7 +373,3 @@ All returns in this post are before fund costs, trading costs, taxes, and inflat
 ## Summary
 
 A stock's return comes from only three sources: the dividends it pays, the growth of its earnings, and the change in what investors are willing to pay for those earnings. [John C. Bogle](https://en.wikipedia.org/wiki/John_C._Bogle) called the first two the *investment return*, the bagel, and the third the *speculative return*, the doughnut. The doughnut can swing a single decade a lot, but because the P/E can't keep rising forever, it fades over a long horizon, leaving the bagel to do the work. This post is heavily inspired by Mr. Bogle's insights.
-
-## Disclaimers
-
-I am not a professional investor or financial advisor, nor do I claim to be. You are solely responsible for your financial decisions. I do not accept responsibility for any inaccuracies in this blog post. The content reflects my personal research and understanding and should not be interpreted as professional advice.

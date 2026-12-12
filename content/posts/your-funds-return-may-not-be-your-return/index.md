@@ -186,7 +186,3 @@ Bogle summed this up at the end of a [2005 talk to the American Association of I
 ## Summary
 
 A fund's reported return is a time-weighted return, which measures the fund. An investor's dollar-weighted return measures the investor, and it depends on when money goes in and out. Adding money after a rise and taking it out after a fall means more money is invested at the wrong time, so investors can earn less than the funds they own. In Morningstar's data, the gap was about 1.2 percentage points a year over the 10 years to 2025, and like costs, it compounds. The advice to "stay the course" is [John C. Bogle](https://en.wikipedia.org/wiki/John_C._Bogle)'s, and the investor-return data are Morningstar's.
-
-## Disclaimers
-
-I am not a professional investor or financial advisor, nor do I claim to be. You are solely responsible for your financial decisions. I do not accept responsibility for any inaccuracies in this blog post. The content reflects my personal research and understanding and should not be interpreted as professional advice.

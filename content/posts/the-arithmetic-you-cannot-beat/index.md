@@ -265,7 +265,3 @@ Index funds rely on active investors to set the prices they buy at, so if everyo
 ## Summary
 
 Before costs, beating the market is a zero-sum game: every point one active investor gains above the market, another loses. After costs, it is a loser's game: investors as a group must trail the market by what they pay, and that gap compounds just like a fund fee. None of this requires markets to be efficient; it only requires arithmetic. Some active investors do win, but real fund data show how hard it is to pick them in advance: over 20 years, fewer than one active U.S. large-cap fund in ten beat the S&P 500. The arithmetic is William F. Sharpe's, and the croupier and the Cost Matters Hypothesis are [John C. Bogle](https://en.wikipedia.org/wiki/John_C._Bogle)'s.
-
-## Disclaimers
-
-I am not a professional investor or financial advisor, nor do I claim to be. You are solely responsible for your financial decisions. I do not accept responsibility for any inaccuracies in this blog post. The content reflects my personal research and understanding and should not be interpreted as professional advice.
