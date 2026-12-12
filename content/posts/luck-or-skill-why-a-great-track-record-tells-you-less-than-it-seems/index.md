@@ -283,4 +283,4 @@ John Bogle put the answer in one line, Rule 5 of his "Ten Simple Rules for Inves
 
 ## Summary
 
-When a fund manager beats the market, it is very hard to tell whether it was skill or luck. In a big crowd, luck alone produces impressive records; telling a real edge apart from luck would take decades of results; and in S&P's data, funds at the top soon reverted to the mean. Skill does exist, but the skilled managers look just like the lucky ones, which is why John Bogle's answer was to stop searching for the needle and buy the haystack. The evidence comes from Bogle, Fama and French, and S&P Dow Jones Indices, and the advice to stick with low-cost index funds comes from Warren Buffett too.
+When a fund manager beats the market, it is very hard to tell whether it was skill or luck. In a big crowd, luck alone produces impressive records; telling a real edge apart from luck would take decades of results; and in S&P's data, funds at the top soon reverted to the mean. Skill does exist, but the skilled managers look just like the lucky ones, which is why John Bogle's answer was to stop searching for the needle and buy the haystack.
