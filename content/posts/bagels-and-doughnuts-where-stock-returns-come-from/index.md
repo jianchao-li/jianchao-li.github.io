@@ -24,7 +24,7 @@ There is one more thing to know: how much people are willing to pay for the shar
 
 Turning the P/E around gives a simple but powerful relationship:
 
-Share price = Earnings per share x P/E
+Share price = Earnings per share × P/E
 
 This little formula is really the whole story of this post. A share price can only go up for two reasons: the earnings went up, or investors became willing to pay more for each dollar of earnings (the P/E went up). Add the dividends you receive along the way, and you have every possible source of a stock's return:
 
@@ -44,7 +44,7 @@ The dividend divided by the share price is called the [dividend yield](https://e
 
 ## Source 2: Earnings Growth
 
-Now suppose the business grows, and its earnings rise by 5% over the year, from $5 to $5.25 per share ($5 x (1 + 5%)). Investors still pay 20 times earnings, so the share price rises to $105 ($5.25 x 20). The price grew by exactly the same 5% as the earnings.
+Now suppose the business grows, and its earnings rise by 5% over the year, from $5 to $5.25 per share ($5 × (1 + 5%)). Investors still pay 20 times earnings, so the share price rises to $105 ($5.25 × 20). The price grew by exactly the same 5% as the earnings.
 
 Your return for the year is the price gain plus the dividend, divided by what you paid:
 
@@ -122,7 +122,7 @@ options: {
 
 <small>**Figure 1.** The toy $100 share over 10 years at a constant P/E of 20: the price grows with earnings (5% a year), the holding grows with earnings plus reinvested dividends (9.5% a year)</small>
 
-After 10 years, your $100 has grown to $247.82 ($100 x (1 + 9.5%)<sup>10</sup>). Meanwhile, the share price alone, which only grows with earnings, has reached $162.89 ($100 x (1 + 5%)<sup>10</sup>).
+After 10 years, your $100 has grown to $247.82 ($100 × (1 + 9.5%)<sup>10</sup>). Meanwhile, the share price alone, which only grows with earnings, has reached $162.89 ($100 × (1 + 5%)<sup>10</sup>).
 
 Notice the gap between the two curves. The other $84.93 of your money came from the reinvested dividends. That is about 57% of your $147.82 gain, and it is a part of the return you would never see if you only looked at a chart of the share price.
 
@@ -132,7 +132,7 @@ This is the magic of compounding at work again: each reinvested dividend buys mo
 
 So far, investors have always paid 20 times earnings. But the P/E is not fixed. It reflects how optimistic or pessimistic investors feel about the future, and that changes all the time.
 
-Let's go back to the first year. The business does exactly the same as before: earnings grow from $5 to $5.25, and it pays the same $4.50 dividend. But this time, investors become more enthusiastic and are willing to pay 22 times earnings instead of 20. The share price becomes $115.50 ($5.25 x 22), and your return for the year is:
+Let's go back to the first year. The business does exactly the same as before: earnings grow from $5 to $5.25, and it pays the same $4.50 dividend. But this time, investors become more enthusiastic and are willing to pay 22 times earnings instead of 20. The share price becomes $115.50 ($5.25 × 22), and your return for the year is:
 
 $$\frac{\$115.50 - \$100 + \$4.50}{\$100} = 20\%$$
 
@@ -140,7 +140,7 @@ The business is exactly the same, yet your return more than doubled, from 9.5% t
 
 ### Turning a P/E Change into a Yearly Return
 
-To compare the three sources, it helps to express a change in P/E as a yearly return as well. If the P/E goes from P/E<sub>start</sub> to P/E<sub>end</sub> over n years, the price gets multiplied by an extra factor of \(\frac{\text{P/E}_{\text{end}}}{\text{P/E}_{\text{start}}}\). Spreading that factor evenly over n years (the same "equivalent compound rate" idea I described for the annualized rate of return in [the compounding post](/posts/the-double-edged-sword-of-compounding/#misconceptions)) gives:
+To compare the three sources, it helps to express a change in P/E as a yearly return as well. If the P/E goes from P/E<sub>start</sub> to P/E<sub>end</sub> over n years, the price gets multiplied by an extra factor of \(\frac{\text{P/E}_{\text{end}}}{\text{P/E}_{\text{start}}}\). Spreading that factor evenly over n years (the same "equivalent compound rate" idea I described for the annualized rate of return in [the compounding post](/posts/the-double-edged-sword-of-compounding/#investment-returns-compound)) gives:
 
 $$\text{Yearly return from the P/E change} = \left(\frac{\text{P/E}_{\text{end}}}{\text{P/E}_{\text{start}}}\right)^{1/n} - 1$$
 

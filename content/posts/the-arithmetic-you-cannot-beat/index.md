@@ -63,9 +63,9 @@ In the same talk, he compared it to a casino: "just as gambling in the casino is
 
 How big are real costs? In a [2014 article](https://johncbogle.com/wordpress/wp-content/uploads/2010/04/FAJ-All-In-Investment-Expenses-Jan-Feb-2014.pdf), Bogle added up everything an investor in an average actively managed fund pays in a year, apart from taxes: the fund's expense ratio, its trading costs, the drag from holding some cash instead of stocks, and sales charges and adviser fees. He arrived at **2.27%** a year. For an index fund, he estimated **0.06%**.
 
-That sounds small, but let's use the same illustrative 10% market return as in my post [The Double-Edged Sword of Compounding](/posts/the-double-edged-sword-of-compounding/). The average active fund investor keeps 10% - 2.27% = 7.73% a year, about 77% of the market's return. The index fund investor keeps 9.94%, over 99% of it.
+That sounds small, but let's use an illustrative 10% market return, roughly the long-run return of US stocks before inflation. The average active fund investor keeps 10% - 2.27% = 7.73% a year, about 77% of the market's return. The index fund investor keeps 9.94%, over 99% of it.
 
-And just as in the compounding post, costs compound. Here is what happens to $10,000 over 50 years:
+And as I explored in [The Double-Edged Sword of Compounding](/posts/the-double-edged-sword-of-compounding/), costs compound. Here is what happens to $10,000 over 50 years:
 
 {{< chart >}}
 type: 'line',

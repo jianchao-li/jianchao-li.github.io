@@ -24,11 +24,11 @@ The two are equal only for an investor who puts all the money in at the start an
 
 ## One Fund, Three Investors
 
-Let's revisit the fund from my post [The Double-Edged Sword of Compounding](/posts/the-double-edged-sword-of-compounding/#misconceptions): it drops by 10% in one year and grows by 20% in the next. Its time-weighted return is about 3.92% a year (\(\sqrt{0.9 \times 1.2} - 1\)). It would be the same if the fund first rose by 20% and then dropped by 10%, because multiplication doesn't care about order. So 3.92% a year is what this fund would report.
+Let's revisit the fund from my post [The Double-Edged Sword of Compounding](/posts/the-double-edged-sword-of-compounding/#investment-returns-compound): it drops by 10% in one year and grows by 20% in the next. Its time-weighted return is about 3.92% a year (\(\sqrt{0.9 \times 1.2} - 1\)). It would be the same if the fund first rose by 20% and then dropped by 10%, because multiplication doesn't care about order. So 3.92% a year is what this fund would report.
 
 Now, let's look at three investors in this fund.
 
-**Investor A** invests $1,000 at the start and holds it. After the first year, the $1,000 drops to $900 ($1,000 x (1 - 10%)), and after the second year, it grows to $1,080 ($900 x (1 + 20%)). Growing $1,000 to $1,080 over two years is exactly 3.92% a year, so investor A earns what the fund reports.
+**Investor A** invests $1,000 at the start and holds it. After the first year, the $1,000 drops to $900 ($1,000 × (1 - 10%)), and after the second year, it grows to $1,080 ($900 × (1 + 20%)). Growing $1,000 to $1,080 over two years is exactly 3.92% a year, so investor A earns what the fund reports.
 
 **Investor B** sees the two years in the order +20%, then -10%. After the first year, the $1,000 has grown to $1,200. Encouraged by the good result, investor B adds another $1,000 after the price has gone up: in other words, investor B *buys high*. Now $2,200 is invested in the second year, which drops by 10% to $1,980. In total, investor B put in $2,000 and ended with $1,980: a small loss. As a yearly rate, that is about -0.67% a year, while the fund reported 3.92%. The reason is that the second $1,000 was only invested during the bad year.
 
@@ -91,7 +91,7 @@ As the chart shows, the same fund, with the same 3.92% a year, gave three invest
 
 Looking at investors B and C, you might ask: what if they had done the opposite? Wouldn't a well-timed move beat the fund?
 
-It would. Take the same fund, first dropping by 10% and then rising by 20%. Suppose an investor adds another $1,000 after the drop instead of after a rise. Then $1,900 is invested in the good year, which grows to $2,280 ($1,900 x (1 + 20%)). As a yearly rate, that is about 9.06% a year, more than twice the fund's 3.92%. So timing *can* pay off.
+It would. Take the same fund, first dropping by 10% and then rising by 20%. Suppose an investor adds another $1,000 after the drop instead of after a rise. Then $1,900 is invested in the good year, which grows to $2,280 ($1,900 × (1 + 20%)). As a yearly rate, that is about 9.06% a year, more than twice the fund's 3.92%. So timing *can* pay off.
 
 But now put yourself in the investor's shoes at the end of the first year. All you know is what has already happened: the price has just gone up, or it has just gone down. Whether adding money is a good move or a bad one depends entirely on what happens *next* year, and that is exactly what you don't know when you have to decide. Investor B added money after a rise and lost; the same move would have won if the next year had been another rise. To time the market well, you have to predict it.
 
