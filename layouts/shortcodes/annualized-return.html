@@ -1,0 +1,52 @@
+{{- /*
+  An annualized-return calculator: the fixed yearly rate that, compounded, turns a
+  starting value into an ending value over a number of years, (end / start)^(1 / years) - 1.
+  It updates as the reader types. All parameters are optional starting values:
+
+  {{< annualized-return start="1000" end="1080" years="2" >}}
+
+  Styles: "Calculators" in assets/css/custom.css.
+*/ -}}
+{{- $id := printf "annualized-return-%d" .Ordinal -}}
+<div class="calc" id="{{ $id }}">
+  <div class="calc-fields">
+    <label>Starting value ($)<input type="number" name="start" min="0" step="any" inputmode="decimal" value="{{ .Get "start" | default "1000" }}"></label>
+    <label>Ending value ($)<input type="number" name="end" min="0" step="any" inputmode="decimal" value="{{ .Get "end" | default "1080" }}"></label>
+    <label>Years<input type="number" name="years" min="0" step="any" inputmode="decimal" value="{{ .Get "years" | default "2" }}"></label>
+  </div>
+  <p class="calc-result" aria-live="polite"></p>
+</div>
+<script>
+  (function () {
+    var root = document.getElementById("{{ $id }}");
+    var input = function (name) { return root.querySelector('input[name="' + name + '"]'); };
+    var start = input("start"), end = input("end"), years = input("years");
+    var result = root.querySelector(".calc-result");
+
+    var num = function (x) { return x.toLocaleString("en-US", { maximumFractionDigits: 2 }); };
+    var pct = function (x) { return num(Math.round(x * 10000) / 100).replace("-", "−") + "%"; };
+
+    function show(label, value) {
+      result.textContent = label;
+      if (value) {
+        var strong = document.createElement("strong");
+        strong.textContent = value;
+        result.appendChild(strong);
+        result.appendChild(document.createTextNode(" a year"));
+      }
+    }
+
+    function update() {
+      var s = parseFloat(start.value), e = parseFloat(end.value), n = parseFloat(years.value);
+      if (!(s > 0)) return show("Enter a starting value above zero.");
+      if (!(e >= 0)) return show("Enter an ending value of zero or more.");
+      if (!(n > 0)) return show("Enter a number of years above zero.");
+      var r = Math.pow(e / s, 1 / n) - 1;
+      if (!isFinite(r)) return show("That growth is too large to show as a yearly rate.");
+      show("Annualized return: ", pct(r));
+    }
+
+    [start, end, years].forEach(function (el) { el.addEventListener("input", update); });
+    update();
+  })();
+</script>
